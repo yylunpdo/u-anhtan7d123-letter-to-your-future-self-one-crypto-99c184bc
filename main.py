@@ -28,7 +28,9 @@ that lands ("Stay the one who holds").
 import os
 
 # The letter this entry submits. It must be written verbatim — 386
-# characters, no trailing newline beyond the text itself.
+# characters, no trailing newline beyond the text itself. Splitting it
+# across string literals keeps each source line short without changing
+# a single character of the output.
 LETTER = (
     "Dear future me, remember the night a green candle kept climbing "
     "and you sold the coin you'd held for months to chase it — then "

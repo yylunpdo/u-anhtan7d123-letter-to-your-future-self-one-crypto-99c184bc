@@ -40,5 +40,6 @@ Running the program writes the letter to:
 
 The `/output` directory is created automatically if it does not exist yet.
 The file contains only the letter text itself (UTF-8, no extra newline),
-well inside the gate of 1 to 500 characters. Nothing is read from the
-network or from outside the repository.
+well inside the gate of 1 to 500 characters — a single text, not a list
+or an essay. Nothing is read from the network or from outside the
+repository.
