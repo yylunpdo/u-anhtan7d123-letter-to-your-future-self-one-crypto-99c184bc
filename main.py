@@ -1,15 +1,13 @@
 #!/usr/bin/env python3
-"""Letter to Your Future Self: One Crypto Lesson.
+"""A letter to the future self about one crypto lesson.
 
-Entry for the make.fun bounty "Letter to Your Future Self: One Crypto
-Lesson".
+This is the entry for make.fun's "Letter to Your Future Self: One Crypto
+Lesson" bounty. Running it drops a single short letter into
+/output/entry.txt: one memory, one lesson, one closing line. Nothing
+else is written, nothing is fetched, and the output never changes
+between runs.
 
-The program writes a short letter from the writer to their own future
-self about one crypto lesson worth remembering, to /output/entry.txt.
-It uses only the Python 3 standard library, is fully deterministic,
-and produces exactly the same output on every run.
-
-The letter, 386 characters:
+The letter is 386 characters long, inside the 1-500 gate:
 
     Dear future me, remember the night a green candle kept climbing
     and you sold the coin you'd held for months to chase it — then
@@ -18,19 +16,18 @@ The letter, 386 characters:
     I understand. If you're reading this years later, ask yourself:
     are you holding, or still chasing? Stay the one who holds. — Me
 
-It is a real letter, not an essay or a list of tips: an address to the
-future self, one specific memory (selling a held coin to chase a green
-candle, then watching the old coin double), the lesson it taught (the
-chart is not the plan; write the exit before entering), and a closing
-that lands ("Stay the one who holds").
+Why this shape: it opens by talking to the future self, names one
+concrete night instead of giving advice in general, turns that night
+into a rule — write the exit before entering, hold what you
+understand — and ends by asking the reader which kind of holder they
+still are.
 """
 
 import os
 
-# The letter this entry submits. It must be written verbatim — 386
-# characters, no trailing newline beyond the text itself. Splitting it
-# across string literals keeps each source line short without changing
-# a single character of the output.
+# The exact letter text, kept as one constant. Its length is fixed at
+# 386 characters; the pieces below join into it with single spaces and
+# no newline is ever appended when it is written out.
 LETTER = (
     "Dear future me, remember the night a green candle kept climbing "
     "and you sold the coin you'd held for months to chase it — then "
@@ -41,20 +38,21 @@ LETTER = (
     "holds. — Me"
 )
 
-OUTPUT_PATH = "/output/entry.txt"
+DESTINATION = "/output/entry.txt"
 
 
-def main() -> None:
-    """Write the letter to /output/entry.txt, creating /output if needed.
+def write_letter() -> None:
+    """Save the letter to /output/entry.txt, exactly as it stands.
 
-    The file holds exactly the letter text and nothing else: no trailing
-    newline is added, so the entry is a single 386-character text, well
-    inside the gate of 1 to 500 characters.
+    The destination folder is made first when it is missing. The file
+    gets the letter and nothing else, so it stays a 386-character
+    single text with no trailing newline.
     """
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
-        handle.write(LETTER)
+    folder = os.path.dirname(DESTINATION)
+    os.makedirs(folder, exist_ok=True)
+    with open(DESTINATION, "w", encoding="utf-8") as out:
+        out.write(LETTER)
 
 
 if __name__ == "__main__":
-    main()
+    write_letter()
